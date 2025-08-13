@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { getErrorMessage, getMessage } from "@/lib/utils";
-import Cookies from "js-cookie";
 import axiosInstance from "@/lib/axiosInstance";
+import { useAuthStore } from "@/store/useAuthStore";
 
 interface LoginPayload {
   email: string;
@@ -13,11 +13,17 @@ interface ResponseType {
   status: number; // API's custom status
   message: string;
   token: string;
+  user: {
+    id: number;
+    firstName: string;
+    lastName: string;
+    email: string;
+  };
 }
 export const useLogin = () => {
   const mutation = useMutation<ResponseType, Error, LoginPayload>({
     mutationFn: async (payload) => {
-      const response = await axiosInstance.post(`auth/login`, payload);
+      const response = await axiosInstance.post(`/auth/login`, payload);
       if (response.status !== 200 || response.data.status !== 1) {
         throw new Error(
           response.status !== 200
@@ -28,14 +34,17 @@ export const useLogin = () => {
       return response.data;
     },
     onSuccess: (data) => {
-      Cookies.set("authToken", data.token, {
-        expires: 365, // Expires in 7 days
-        secure: process.env.NODE_ENV === "production", // Only use secure cookies in production
-        sameSite: "strict", // Prevent CSRF attacks
-      });
-
+      const { setAuth } = useAuthStore.getState();
+      const authToken = data.token;
+      const authUser = {
+        id: data.user.id,
+        firstName: data.user.firstName,
+        lastName: data.user.lastName,
+        email: data.user.email,
+      };
+      setAuth(authToken, authUser);
       toast.success("Logged In Successfully!");
-      window.location.href = "/";
+      // window.location.href = "/";
     },
     onError: () => {
       toast.error("Failed to login");

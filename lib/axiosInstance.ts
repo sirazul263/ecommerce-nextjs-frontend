@@ -2,8 +2,8 @@ import axios from "axios";
 import Cookies from "js-cookie";
 
 const axiosInstance = axios.create({
-  baseURL: process.env.API_URL,
-  timeout: 6000,
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  timeout: 60000,
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",

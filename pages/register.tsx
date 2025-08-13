@@ -1,6 +1,7 @@
 import RegisterMain from "@/components/Auth/RegisterMain";
 import BreadcrumbSection from "@/components/Common/BreadcrumbSection";
 import Layout from "@/components/Layout/Layout";
+import { authCheck } from "@/lib/authCheck";
 import Head from "next/head";
 
 const RegisterPage = () => {
@@ -41,4 +42,11 @@ const RegisterPage = () => {
     </>
   );
 };
+
+export const getServerSideProps = authCheck(
+  async (ctx) => {
+    return { props: {} };
+  },
+  { authOnly: true }
+);
 export default RegisterPage;

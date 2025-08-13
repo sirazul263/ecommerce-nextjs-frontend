@@ -13,18 +13,16 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useState } from "react";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Eye, EyeOff } from "lucide-react";
 import { getErrorMessage } from "@/lib/utils";
 import { AxiosError } from "axios";
 import { useLogin } from "@/services/auth/useLogin";
 import { Checkbox } from "../ui/checkbox";
-import { useRouter } from "next/router";
 import ButtonWithUnderLine from "../Common/ButtonWithUnderLine";
 
 const LoginMain = () => {
-  const router = useRouter();
-
   const { mutateAsync, isPending } = useLogin();
+  const [showPassword, setShowPassword] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const loginSchema = z.object({
@@ -89,14 +87,28 @@ const LoginMain = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Password <span className="text-red-700">*</span>{" "}
+                    Password <span className="text-red-700">*</span>
                   </FormLabel>
                   <FormControl>
-                    <Input
-                      {...field}
-                      type="password"
-                      placeholder="Enter password"
-                    />
+                    <div className="relative">
+                      <Input
+                        {...field}
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Enter password"
+                        className="pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        className="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
+                      >
+                        {showPassword ? (
+                          <EyeOff size={18} />
+                        ) : (
+                          <Eye size={18} />
+                        )}
+                      </button>
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>

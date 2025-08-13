@@ -26,12 +26,19 @@ export function numberWithCommas(value: number | string): string {
 type ErrorObject = {
   errors?: unknown;
   message?: unknown;
+  response?: {
+    data?: {
+      message?: string;
+    };
+  };
 };
 
 export const getErrorMessage = (err: unknown): string => {
   if (typeof err === "object" && err !== null) {
     const errorObj = err as ErrorObject;
-
+    if (errorObj.response && errorObj.response.data) {
+      return errorObj.response.data?.message || "Unknown error";
+    }
     // Handle errors: [{ field: string, message: string }]
     if (errorObj.errors) {
       const errors = errorObj.errors;
@@ -67,7 +74,6 @@ export const getErrorMessage = (err: unknown): string => {
     // Handle message: string | object
     if (errorObj.message) {
       const message = errorObj.message;
-
       if (typeof message === "string") {
         return message;
       }

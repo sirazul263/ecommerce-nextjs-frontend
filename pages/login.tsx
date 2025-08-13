@@ -1,6 +1,7 @@
 import LoginMain from "@/components/Auth/LoginMain";
 import BreadcrumbSection from "@/components/Common/BreadcrumbSection";
 import Layout from "@/components/Layout/Layout";
+import { authCheck } from "@/lib/authCheck";
 import Head from "next/head";
 
 const LoginPage = () => {
@@ -45,4 +46,11 @@ const LoginPage = () => {
     </>
   );
 };
+
+export const getServerSideProps = authCheck(
+  async (ctx) => {
+    return { props: {} };
+  },
+  { authOnly: true }
+);
 export default LoginPage;

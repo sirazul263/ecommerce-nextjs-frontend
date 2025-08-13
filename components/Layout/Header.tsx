@@ -15,9 +15,12 @@ import {
 } from "../ui/sheet";
 import { FiMenu } from "react-icons/fi";
 import MobileSidebar from "./MobileSidebar";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const Header = () => {
   const router = useRouter();
+  const userInfo = useAuthStore((state) => state.authUser);
+
   const items = [
     <>
       Get great devices up to 50% off{" "}
@@ -163,18 +166,24 @@ const Header = () => {
                 </AnimatePresence>
               </div>
               {/* Right: Login / Signup */}
-              <div className="w-full lg:w-1/4 text-right ">
-                <div className="flex items-center gap-2 justify-end">
-                  <RiKey2Fill />
-                  <Link href="/login" className="hover:underline">
-                    Log In
-                  </Link>{" "}
-                  /{" "}
-                  <Link href="/register" className="hover:underline">
-                    Sign Up
-                  </Link>
+              {userInfo ? (
+                <div className="w-full lg:w-1/4 text-right ">
+                  {userInfo.firstName}
                 </div>
-              </div>
+              ) : (
+                <div className="w-full lg:w-1/4 text-right ">
+                  <div className="flex items-center gap-2 justify-end">
+                    <RiKey2Fill />
+                    <Link href="/login" className="hover:underline">
+                      Log In
+                    </Link>{" "}
+                    /{" "}
+                    <Link href="/register" className="hover:underline">
+                      Sign Up
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

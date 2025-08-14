@@ -44,7 +44,7 @@ const Footer = () => {
                 <div className="flex items-center space-x-3 w-full lg:w-auto">
                   <img
                     className="w-10 h-10"
-                    src="assets/img/theme/icons/icon-email.svg"
+                    src="../assets/img/theme/icons/icon-email.svg"
                     alt="email icon"
                   />
                   <h4 className="text-xl font-semibold m-0">
@@ -87,7 +87,7 @@ const Footer = () => {
               <div className="mb-6">
                 <Link href="/" className="inline-block mb-4">
                   <img
-                    src="assets/img/logo/logo.png"
+                    src="../assets/img/logo/logo.png"
                     alt="logo"
                     className="w-[220px] min-w-[120px]"
                   />
@@ -201,14 +201,14 @@ const Footer = () => {
                   <div className="flex space-x-4">
                     <AnimatedButton href="" primary={true}>
                       <img
-                        src="assets/img/theme/app-store.jpg"
+                        src="../assets/img/theme/app-store.jpg"
                         alt="App Store"
                         className="max-w-full h-auto"
                       />
                     </AnimatedButton>
                     <AnimatedButton href="" primary={false}>
                       <img
-                        src="assets/img/theme/google-play.jpg"
+                        src="../assets/img/theme/google-play.jpg"
                         alt="Google Play"
                         className="max-w-full h-auto"
                       />
@@ -218,7 +218,7 @@ const Footer = () => {
                 <div className="w-1/3 lg:w-full mt-4">
                   <p className="mb-5 text-gray-500">Secured Payment Gateways</p>
                   <img
-                    src="assets/img/theme/payment-method.png"
+                    src="../assets/img/theme/payment-method.png"
                     alt="Payment Methods"
                     className="max-w-full h-auto"
                   />

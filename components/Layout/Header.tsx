@@ -16,6 +16,8 @@ import {
 import { FiMenu } from "react-icons/fi";
 import MobileSidebar from "./MobileSidebar";
 import { useAuthStore } from "@/store/useAuthStore";
+import ButtonWithUnderLine from "../Common/ButtonWithUnderLine";
+import { FaUserCircle } from "react-icons/fa";
 
 const Header = () => {
   const router = useRouter();
@@ -41,13 +43,13 @@ const Header = () => {
   const carts = [
     {
       name: "Daisy Casual Bag",
-      image: "assets/img/shop/thumbnail-3.jpg",
+      image: "../assets/img/shop/thumbnail-3.jpg",
       quantity: 1,
       price: 800,
     },
     {
       name: "Corduroy Shirts",
-      image: "assets/img/shop/thumbnail-2.jpg",
+      image: "../assets/img/shop/thumbnail-2.jpg",
       quantity: 1,
       price: 3200,
     },
@@ -113,7 +115,7 @@ const Header = () => {
                         className="flex items-center space-x-2 px-3 py-1 hover:bg-gray-100"
                       >
                         <img
-                          src="/assets/img/theme/flag-fr.png"
+                          src="../assets/img/theme/flag-fr.png"
                           alt=""
                           className="w-4 h-4"
                         />
@@ -126,7 +128,7 @@ const Header = () => {
                         className="flex items-center space-x-2 px-3 py-1 hover:bg-gray-100"
                       >
                         <img
-                          src="/assets/img/theme/flag-dt.png"
+                          src="../assets/img/theme/flag-dt.png"
                           alt=""
                           className="w-4 h-4"
                         />
@@ -139,7 +141,7 @@ const Header = () => {
                         className="flex items-center space-x-2 px-3 py-1 hover:bg-gray-100"
                       >
                         <img
-                          src="/assets/img/theme/flag-ru.png"
+                          src="../assets/img/theme/flag-ru.png"
                           alt=""
                           className="w-4 h-4"
                         />
@@ -167,8 +169,13 @@ const Header = () => {
               </div>
               {/* Right: Login / Signup */}
               {userInfo ? (
-                <div className="w-full lg:w-1/4 text-right ">
-                  {userInfo.firstName}
+                <div className="w-full lg:w-1/4 text-right flex items-center justify-end">
+                  <FaUserCircle size={18} />
+                  <ButtonWithUnderLine
+                    title={userInfo.firstName}
+                    className={"btn ms-2  relative inline-block"}
+                    url={"/profile"}
+                  />
                 </div>
               ) : (
                 <div className="w-full lg:w-1/4 text-right ">
@@ -194,7 +201,7 @@ const Header = () => {
               <div>
                 <Link href="/">
                   <img
-                    src="assets/img/logo/logo.png"
+                    src="../assets/img/logo/logo.png"
                     alt="logo"
                     className="w-32 md:w-[220px]"
                   />
@@ -220,7 +227,7 @@ const Header = () => {
                       <img
                         className="svgInject w-full max-w-[25px] opacity-80"
                         alt="Wishlist"
-                        src="assets/img/theme/icons/icon-heart.svg"
+                        src="../assets/img/theme/icons/icon-heart.svg"
                       />
                       <span className="absolute -right-[15px] -top-[5px] text-white h-[18px] w-[18px] rounded-full font-medium text-[11px] text-center leading-[18px] bg-primary">
                         4
@@ -236,7 +243,7 @@ const Header = () => {
                         <img
                           className="w-full max-w-[25px] opacity-80"
                           alt="Cart"
-                          src="assets/img/theme/icons/icon-cart.svg"
+                          src="../assets/img/theme/icons/icon-cart.svg"
                         />
                         <span className="absolute -right-[15px] -top-[5px] text-white h-[18px] w-[18px] rounded-full font-medium text-[11px] text-center leading-[18px] bg-primary">
                           2
@@ -265,7 +272,7 @@ const Header = () => {
                                       <Link href="/product-details">
                                         <img
                                           alt={item.name}
-                                          src="assets/img/shop/thumbnail-3.jpg"
+                                          src="../assets/img/shop/thumbnail-3.jpg"
                                           className="rounded"
                                         />
                                       </Link>
@@ -328,7 +335,7 @@ const Header = () => {
                             <SheetTitle>
                               <div>
                                 <img
-                                  src="assets/img/logo/logo.png"
+                                  src="../assets/img/logo/logo.png"
                                   alt="logo"
                                   className="w-32"
                                 />

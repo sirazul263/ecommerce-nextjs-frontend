@@ -13,7 +13,6 @@ interface VerifyEmailProps {
 const VerifyEmailPage = ({ status, message }: VerifyEmailProps) => {
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Shop", href: "/shop" },
     { label: "Verify Email", isCurrent: true },
   ];
 

@@ -14,15 +14,13 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = Cookies.get("authToken");
-    const isPostJobsRequest =
-      config.method === "post" && config.url?.endsWith("jobs"); //Add Bearer token only for jobs creation
-
-    if (token && isPostJobsRequest) {
+    const currentPath = window.location.pathname;
+    const addToken = currentPath.includes("/profile");
+    if (token && addToken) {
       config.headers.Authorization = `Bearer ${token}`;
     } else {
       delete config.headers.Authorization; // explicitly remove it if set
     }
-
     return config;
   },
   (error) => Promise.reject(error)
@@ -35,9 +33,13 @@ axiosInstance.interceptors.response.use(
     const status = error.response?.status;
     const currentPath = window.location.pathname;
 
-    if (status === 401 && currentPath !== "/sign-in") {
+    if (
+      status === 401 &&
+      !["/login", "/register", "/profile/change-password"].includes(currentPath)
+    ) {
       Cookies.remove("authToken");
-      window.location.href = "/sign-in"; // OR use router.push("/sign-in")
+      Cookies.remove("authUser");
+      window.location.href = "/login"; // OR use router.push("/login")
     }
 
     return Promise.reject(error);

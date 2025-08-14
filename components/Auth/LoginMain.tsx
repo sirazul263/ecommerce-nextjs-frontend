@@ -19,9 +19,11 @@ import { AxiosError } from "axios";
 import { useLogin } from "@/services/auth/useLogin";
 import { Checkbox } from "../ui/checkbox";
 import ButtonWithUnderLine from "../Common/ButtonWithUnderLine";
+import ForgotPasswordModal from "./ForgotPasswordModal";
 
 const LoginMain = () => {
   const { mutateAsync, isPending } = useLogin();
+  const [showForgetPassword, setShowForgetPassword] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -120,6 +122,7 @@ const LoginMain = () => {
                 type="button"
                 variant="ghost"
                 className="text-sm text-gray-500 font-normal"
+                onClick={() => setShowForgetPassword(true)}
               >
                 Forgot password?
               </Button>
@@ -156,6 +159,12 @@ const LoginMain = () => {
           url={"/register"}
         />
       </CardContent>
+      {showForgetPassword && (
+        <ForgotPasswordModal
+          show={showForgetPassword}
+          setShow={setShowForgetPassword}
+        />
+      )}
     </Card>
   );
 };

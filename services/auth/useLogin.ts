@@ -44,7 +44,7 @@ export const useLogin = () => {
       };
       setAuth(authToken, authUser);
       toast.success("Logged In Successfully!");
-      // window.location.href = "/";
+      window.location.href = "/";
     },
     onError: () => {
       toast.error("Failed to login");
